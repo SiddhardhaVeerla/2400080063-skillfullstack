@@ -1,0 +1,143 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.klu:Skill-3 >---------------------------
+[INFO] Building Skill-3 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- clean:3.4.0:clean (default-clean) @ Skill-3 ---
+[INFO] Deleting C:\Users\Asus\OneDrive\Desktop\FSAD_SKILL_LAB-main\FSAD_SKILL_LAB-main\Skill-3\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ Skill-3 ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ Skill-3 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- exec:3.6.3:java (default-cli) @ Skill-3 ---
+Mar 09, 2026 4:11:00 PM org.hibernate.Version logVersion
+INFO: HHH000412: Hibernate ORM core version 6.4.4.Final
+Mar 09, 2026 4:11:01 PM org.hibernate.cache.internal.RegionFactoryInitiator initiateService
+INFO: HHH000026: Second-level cache disabled
+Mar 09, 2026 4:11:01 PM org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl configure
+WARN: HHH10001002: Using built-in connection pool (not intended for production use)
+Mar 09, 2026 4:11:01 PM org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl buildCreator
+INFO: HHH10001005: Loaded JDBC driver class: com.mysql.cj.jdbc.Driver
+Mar 09, 2026 4:11:01 PM org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl buildCreator
+INFO: HHH10001012: Connecting with JDBC URL [jdbc:mysql://localhost:3306/sec2?createDatabaseIfNotExist=true]
+Mar 09, 2026 4:11:01 PM org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl buildCreator
+INFO: HHH10001001: Connection properties: {password=****, user=root}
+Mar 09, 2026 4:11:01 PM org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl buildCreator
+INFO: HHH10001003: Autocommit mode: false
+Mar 09, 2026 4:11:01 PM org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl$PooledConnections <init>
+INFO: HHH10001115: Connection pool size: 20 (min=1)
+Mar 09, 2026 4:11:01 PM org.hibernate.engine.jdbc.dialect.internal.DialectFactoryImpl constructDialect
+WARN: HHH90000025: MySQL8Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+Mar 09, 2026 4:11:01 PM org.hibernate.engine.jdbc.dialect.internal.DialectFactoryImpl logSelectedDialect
+WARN: HHH90000026: MySQL8Dialect has been deprecated; use org.hibernate.dialect.MySQLDialect instead
+Mar 09, 2026 4:11:02 PM org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator initiateService
+INFO: HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: drop table if exists product
+Mar 09, 2026 4:11:02 PM org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl getIsolatedConnection
+INFO: HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@7178477] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+Hibernate: create table product (id integer not null auto_increment, price float(53) not null, quantity integer not null, description varchar(255), name varchar(255), primary key (id)) engine=InnoDB
+Mar 09, 2026 4:11:02 PM org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl getIsolatedConnection
+INFO: HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@66820bef] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+Hibernate: insert into product (description,name,price,quantity) values (?,?,?,?)
+Hibernate: insert into product (description,name,price,quantity) values (?,?,?,?)
+Hibernate: insert into product (description,name,price,quantity) values (?,?,?,?)
+Hibernate: insert into product (description,name,price,quantity) values (?,?,?,?)
+Hibernate: insert into product (description,name,price,quantity) values (?,?,?,?)
+Hibernate: insert into product (description,name,price,quantity) values (?,?,?,?)
+Data Inserted
+
+Price ASC
+Hibernate: select p1_0.id,p1_0.description,p1_0.name,p1_0.price,p1_0.quantity from product p1_0 order by p1_0.price
+3 Mouse Accessory 500.0 50
+4 Keyboard Accessory 1500.0 30
+5 Monitor Electronics 12000.0 15
+6 Tablet Electronics 25000.0 8
+2 Phone Electronics 30000.0 20
+1 Laptop Electronics 65000.0 10
+
+Price DESC
+Hibernate: select p1_0.id,p1_0.description,p1_0.name,p1_0.price,p1_0.quantity from product p1_0 order by p1_0.price desc
+1 Laptop Electronics 65000.0 10
+2 Phone Electronics 30000.0 20
+6 Tablet Electronics 25000.0 8
+5 Monitor Electronics 12000.0 15
+4 Keyboard Accessory 1500.0 30
+3 Mouse Accessory 500.0 50
+
+Quantity DESC
+Hibernate: select p1_0.id,p1_0.description,p1_0.name,p1_0.price,p1_0.quantity from product p1_0 order by p1_0.quantity desc
+3 Mouse Accessory 500.0 50
+4 Keyboard Accessory 1500.0 30
+2 Phone Electronics 30000.0 20
+5 Monitor Electronics 12000.0 15
+1 Laptop Electronics 65000.0 10
+6 Tablet Electronics 25000.0 8
+
+First 3 Products
+Hibernate: select p1_0.id,p1_0.description,p1_0.name,p1_0.price,p1_0.quantity from product p1_0 limit ?,?
+1 Laptop Electronics 65000.0 10
+2 Phone Electronics 30000.0 20
+3 Mouse Accessory 500.0 50
+
+Next 3 Products
+Hibernate: select p1_0.id,p1_0.description,p1_0.name,p1_0.price,p1_0.quantity from product p1_0 limit ?,?
+4 Keyboard Accessory 1500.0 30
+5 Monitor Electronics 12000.0 15
+6 Tablet Electronics 25000.0 8
+Hibernate: select count(*) from product p1_0
+
+Total Products = 6
+Hibernate: select count(*) from product p1_0 where p1_0.quantity>0
+Available Products = 6
+
+Group By Description
+Hibernate: select p1_0.description,count(*) from product p1_0 group by p1_0.description
+Electronics -> 4
+Accessory -> 2
+Hibernate: select min(p1_0.price),max(p1_0.price) from product p1_0
+
+Min Price = 500.0
+Max Price = 65000.0
+
+Price between 1000 and 30000
+Hibernate: select p1_0.id,p1_0.description,p1_0.name,p1_0.price,p1_0.quantity from product p1_0 where p1_0.price between 1000 and 30000
+2 Phone Electronics 30000.0 20
+4 Keyboard Accessory 1500.0 30
+5 Monitor Electronics 12000.0 15
+6 Tablet Electronics 25000.0 8
+
+Starts with L
+Hibernate: select p1_0.id,p1_0.description,p1_0.name,p1_0.price,p1_0.quantity from product p1_0 where p1_0.name like 'L%'
+1 Laptop Electronics 65000.0 10
+
+Ends with e
+Hibernate: select p1_0.id,p1_0.description,p1_0.name,p1_0.price,p1_0.quantity from product p1_0 where p1_0.name like '%e'
+2 Phone Electronics 30000.0 20
+3 Mouse Accessory 500.0 50
+
+Contains 'top'
+Hibernate: select p1_0.id,p1_0.description,p1_0.name,p1_0.price,p1_0.quantity from product p1_0 where p1_0.name like '%top%'
+1 Laptop Electronics 65000.0 10
+
+Name length = 5
+Hibernate: select p1_0.id,p1_0.description,p1_0.name,p1_0.price,p1_0.quantity from product p1_0 where character_length(p1_0.name)=5
+2 Phone Electronics 30000.0 20
+3 Mouse Accessory 500.0 50
+Mar 09, 2026 4:11:03 PM org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl$PoolState stop
+INFO: HHH10001008: Cleaning up connection pool [jdbc:mysql://localhost:3306/sec2?createDatabaseIfNotExist=true]
+[WARNING] thread Thread[#48,mysql-cj-abandoned-connection-cleanup,5,com.klu.main.MainApp] was interrupted but is still alive after waiting at least 15000msecs
+[WARNING] thread Thread[#48,mysql-cj-abandoned-connection-cleanup,5,com.klu.main.MainApp] will linger despite being asked to die via interruption
+[WARNING] NOTE: 1 thread(s) did not finish despite being asked to via interruption. This is not a problem with exec:java, it is a problem with the running code. Although not serious, it should be remedied.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  19.638 s
+[INFO] Finished at: 2026-03-09T16:11:18+05:30
+[INFO] ------------------------------------------------------------------------
